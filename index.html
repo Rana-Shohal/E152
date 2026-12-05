@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>E152 Outlet Manager</title>
+<meta name="theme-color" content="#FFC20E">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <button id="menuBtn" class="icon-btn" aria-label="Menu">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </button>
+  <div class="topbar-title" id="pageTitle">E152</div>
+  <div class="sync" id="syncBadge" title="Storage status">Local</div>
+</header>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <div class="brand-e">E152</div>
+    <div class="brand-s">Shwapno – Chachra Check Post, Jashore</div>
+  </div>
+  <nav>
+    <a href="#home" data-nav="home">🏠 <span>Home</span></a>
+    <a href="#sales" data-nav="sales">📊 <span>Sales Report <small>দৈনিক বিক্রয় রিপোর্ট</small></span></a>
+    <a href="#target" data-nav="target">🎯 <span>Monthly Target <small>মাসিক টার্গেট</small></span></a>
+  </nav>
+  <button id="installBtn" class="btn btn-dark install" hidden>📲 Install App</button>
+</aside>
+
+<main>
+  <!-- HOME -->
+  <section id="page-home" class="page">
+    <div class="hero">
+      <div class="hero-e">E152</div>
+      <div class="hero-s">Shwapno – Chachra Check Post, Jashore</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" id="homeMonthTitle">This Month</div>
+      <div class="stats">
+        <div class="stat"><span>Month Target</span><b id="hMonthTarget">–</b></div>
+        <div class="stat"><span>Till Date Target</span><b id="hTillTarget">–</b></div>
+        <div class="stat"><span>Till Date Sales</span><b id="hTillSales">–</b></div>
+        <div class="stat hl"><span>Till Date Ach</span><b id="hTillAch">–</b></div>
+      </div>
+    </div>
+
+    <div class="quick">
+      <a href="#sales" class="quick-card"><div class="qi">📊</div><div><b>Sales Report</b><small>দৈনিক রিপোর্ট তৈরি করুন</small></div></a>
+      <a href="#target" class="quick-card"><div class="qi">🎯</div><div><b>Monthly Target</b><small>মাসিক টার্গেট এন্ট্রি</small></div></a>
+    </div>
+  </section>
+
+  <!-- TARGET -->
+  <section id="page-target" class="page" hidden>
+    <h2 class="h2">Monthly Target <small>মাসিক টার্গেট</small></h2>
+
+    <div class="card">
+      <div class="row2">
+        <label class="field"><span>Month</span><select id="tMonth"></select></label>
+        <label class="field"><span>Year</span><select id="tYear"></select></label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">⚡ একসাথে সব দিনে বসান</div>
+      <p class="hint">একবার লিখে "প্রয়োগ করুন" চাপুন — নির্বাচিত দিন থেকে মাসের শেষ পর্যন্ত বসে যাবে। তারপর যেকোনো দিন আলাদাভাবে বদলাতে পারবেন। শেষে অবশ্যই <b>Save Targets</b> চাপুন।</p>
+      <div class="row4">
+        <label class="field"><span>From day</span><select id="fillFrom"></select></label>
+        <label class="field"><span>Sales</span><input id="fillSales" type="number" inputmode="numeric" min="0" placeholder="45000"></label>
+        <label class="field"><span>FF</span><input id="fillFF" type="number" inputmode="numeric" min="0" placeholder="80"></label>
+        <label class="field"><span>Basket</span><input id="fillBasket" type="number" inputmode="numeric" min="0" placeholder="350"></label>
+      </div>
+      <button id="fillBtn" class="btn btn-dark block">প্রয়োগ করুন</button>
+    </div>
+
+    <div class="card summary">
+      <div class="card-title">📋 মাসিক সারাংশ</div>
+      <div class="stats">
+        <div class="stat hl"><span>Total Sales Target</span><b id="sumSales">৳0</b></div>
+        <div class="stat"><span>Days Set</span><b id="sumDays">0</b></div>
+        <div class="stat"><span>Avg FF</span><b id="sumFF">0</b></div>
+        <div class="stat"><span>Avg Basket</span><b id="sumBasket">0</b></div>
+      </div>
+    </div>
+
+    <div class="card tcard">
+      <div class="table-wrap">
+        <table class="ttable">
+          <thead><tr><th>Date</th><th>Sales</th><th>FF</th><th>Basket</th></tr></thead>
+          <tbody id="tBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="sticky-actions">
+      <button id="saveTargets" class="btn btn-yellow block">💾 Save Targets</button>
+    </div>
+  </section>
+
+  <!-- SALES -->
+  <section id="page-sales" class="page" hidden>
+    <h2 class="h2">Sales Report <small>দৈনিক বিক্রয় রিপোর্ট</small></h2>
+
+    <form id="salesForm" class="card" novalidate>
+      <label class="field"><span>Report Date</span><input id="rDate" type="date" required></label>
+      <div id="rInfo" class="notice info" hidden></div>
+      <label class="field"><span>Today Sales (৳) <em>মোট বিক্রয়</em></span><input id="rSales" type="number" inputmode="decimal" min="0" step="any" placeholder="0" required></label>
+      <label class="field"><span>Today Footfall <em>মোট কাস্টমার</em></span><input id="rFF" type="number" inputmode="numeric" min="0" step="1" placeholder="0" required></label>
+      <label class="field"><span>Today Basket Size <em>মোট বাস্কেট</em></span><input id="rBasket" type="number" inputmode="numeric" min="0" step="1" placeholder="0" required></label>
+      <button type="submit" class="btn btn-yellow block">Submit Report</button>
+    </form>
+
+    <div id="result" hidden>
+      <div id="warnings"></div>
+
+      <div class="card">
+        <div class="card-title">Achievement</div>
+        <div class="ach-grid" id="achGrid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📝 WhatsApp Report</div>
+        <pre id="reportText" class="report"></pre>
+        <div class="btn-grid">
+          <button id="copyBtn" class="btn btn-dark">📋 Copy Report</button>
+          <button id="waBtn" class="btn btn-green">🟢 Share on WhatsApp</button>
+          <button id="editBtn" class="btn btn-light">✏️ Edit Report</button>
+          <button id="saveBtn" class="btn btn-yellow">💾 Save Report</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🗂️ Saved Reports <small>(ট্যাপ করে দেখুন/এডিট করুন)</small></div>
+      <div id="history" class="history"></div>
+    </div>
+  </section>
+</main>
+
+<div id="toasts"></div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
