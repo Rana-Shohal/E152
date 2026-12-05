@@ -1,4 +1,4 @@
-const CACHE = 'e152-v2';
+const CACHE = 'e152-v4';
 const ASSETS = ['./', './index.html', './style.css', './app.js', './config.js', './manifest.json',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png'];
 

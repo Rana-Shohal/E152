@@ -79,6 +79,8 @@ function put(c, key, obj) {
   if (cloud) post(c, key, obj).then(() => setSync('cloud')).catch(() => setSync('error'));
 }
 
+const getTarget = k => { const t = state.targets[k]; return t && !t.deleted ? t : null; };
+
 /* ---------- router / drawer ---------- */
 const TITLES = { home: 'E152', sales: 'Sales Report', target: 'Monthly Target' };
 const openDrawer = () => { $('#drawer').classList.add('open'); $('#overlay').classList.add('show'); };
@@ -140,7 +142,8 @@ function renderTarget() {
     opts += `<option value="${d}">${d}</option>`;
   }
   $('#tBody').innerHTML = html;
-  $('#fillFrom').innerHTML = opts;
+  $('#fillFrom').max = n;
+  if (!$('#fillFrom').value || +$('#fillFrom').value > n) $('#fillFrom').value = 1;
   $$('#tBody input').forEach(i => i.addEventListener('input', updateSummary));
   updateSummary();
 }
@@ -160,7 +163,8 @@ function updateSummary() {
 }
 
 $('#fillBtn').onclick = () => {
-  const from = +$('#fillFrom').value;
+  const n = daysIn(+$('#tYear').value, +$('#tMonth').value), from = parseInt($('#fillFrom').value, 10);
+  if (!(from >= 1 && from <= n)) return toast(`তারিখ ১ থেকে ${n}-এর মধ্যে লিখুন`, 'error');
   const vals = { ts: num($('#fillSales').value), tf: num($('#fillFF').value), tb: num($('#fillBasket').value) };
   if (vals.ts === null && vals.tf === null && vals.tb === null) return toast('Sales, FF বা Basket অন্তত একটি লিখুন', 'error');
   if (Object.values(vals).some(v => v !== null && v < 0)) return toast('ঋণাত্মক সংখ্যা দেওয়া যাবে না', 'error');
