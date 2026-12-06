@@ -220,22 +220,18 @@ function calc(dateKey, actual) {
   };
 }
 
-const COMPACT = false; // true করলে রিপোর্টে লাইনগুলোর মাঝে ফাঁকা লাইন কমবে
 function buildText(c) {
   const A = v => (v === null ? 'N/A' : v + '%');
   const T = v => (v > 0 ? fmt(v) : 'N/A');
   const { target: t, actual: a, ach } = c;
-  const lines = [
-    'Dear Sir,', '',
-    'Sales Report E152 – Chachra Check Post, Jashore', '',
-    'Date: ' + longDate(c.dateKey), '',
-    'Sales Target: ' + T(t.sales), 'Actual Sale: ' + fmt(a.sales), 'Ach: ' + A(ach.sales), '',
-    'FF Target: ' + T(t.ff), 'FF Actual: ' + fmt(a.ff), 'Ach: ' + A(ach.ff), '',
-    'Basket Target: ' + T(t.basket), 'Actual Basket: ' + fmt(a.basket), 'Ach: ' + A(ach.basket), '',
-    'Till Date Target: ' + T(c.tillT), 'Till Date Sales: ' + fmt(c.tillS), 'Ach: ' + A(ach.till), '',
-    'Regards,', '', 'Shohel Rana'
-  ];
-  return COMPACT ? lines.join('\n') : lines.filter((l, i) => l !== '' || false).join('\n\n');
+  return [
+    ['Dear Sir,', 'Sales Report E152 – Chachra Check Post, Jashore', 'Date: ' + longDate(c.dateKey)],
+    ['Sales Target: ' + T(t.sales), 'Actual Sale: ' + fmt(a.sales), 'Ach: ' + A(ach.sales)],
+    ['FF Target: ' + T(t.ff), 'FF Actual: ' + fmt(a.ff), 'Ach: ' + A(ach.ff)],
+    ['Basket Target: ' + T(t.basket), 'Actual Basket: ' + fmt(a.basket), 'Ach: ' + A(ach.basket)],
+    ['Till Date Target: ' + T(c.tillT), 'Till Date Sales: ' + fmt(c.tillS), 'Ach: ' + A(ach.till)],
+    ['Regards,', 'Shohel Rana']
+  ].map(g => g.join('\n')).join('\n\n');
 }
 
 /* ---------- sales report ---------- */
